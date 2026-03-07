@@ -1,0 +1,29 @@
+name: Party Service CI
+
+on:
+  push:
+    paths:
+      - "party_service/**"
+      - ".github/workflows/party_service.yml"
+  pull_request:
+    paths:
+      - "party_service/**"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r party_service/requirements.txt
+
+      - name: Run tests
+        run: |
+          cd party_service
+          pytest tests/ -v

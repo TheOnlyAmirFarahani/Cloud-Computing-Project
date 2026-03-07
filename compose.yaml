@@ -1,0 +1,13 @@
+services:
+  party_service:
+    build:
+      context: .
+      dockerfile: party_service/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - party_db:/app/data
+    restart: unless-stopped
+
+volumes:
+  party_db:
