@@ -206,10 +206,8 @@ def battle_action(battle_id: str, request: BattleActionRequest):
             "enemy_party": enemy_party,
         }
 
-    # advance turn
     battle["current_turn_index"] = (battle["current_turn_index"] + 1) % len(battle["turn_order"])
 
-    # skip dead units
     attempts = 0
     while attempts < len(battle["turn_order"]):
         next_unit_id = battle["turn_order"][battle["current_turn_index"]]
@@ -227,7 +225,6 @@ def battle_action(battle_id: str, request: BattleActionRequest):
 
     next_turn = battle["turn_order"][battle["current_turn_index"]]
 
-    # auto process enemy turn if next is enemy
     is_enemy_turn = any(e["enemy_id"] == next_turn for e in enemy_party if e.get("is_alive", True))
     enemy_log = ""
     if is_enemy_turn:

@@ -104,7 +104,6 @@ def execute_action(
     status_effects = {}
     log = ""
 
-    # find the acting unit
     acting_unit = None
     is_player_unit = False
     for h in player_party:
@@ -163,7 +162,6 @@ def execute_action(
             log = f"Unknown ability: {ability}"
 
     else:
-        # enemy auto attacks
         if not is_player_unit:
             targets = [h for h in player_party if h.get("is_alive", True)]
             if targets:

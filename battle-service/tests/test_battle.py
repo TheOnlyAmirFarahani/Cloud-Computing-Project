@@ -1,4 +1,4 @@
-# Made with AI
+# Test Cases made with AI
 """
 Unit tests for the Battle System microservice.
 """

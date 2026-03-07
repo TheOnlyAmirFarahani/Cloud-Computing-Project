@@ -1,4 +1,4 @@
-# Made with AI
+# README made with AI
 # Battle Service — Legends of Sword and Wand
 
 ## Purpose
