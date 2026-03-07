@@ -1,0 +1,37 @@
+name: battle-ci
+
+on:
+  push:
+    paths:
+      - 'battle-service/**'
+      - '.github/workflows/battle-ci.yml'
+  pull_request:
+    paths:
+      - 'battle-service/**'
+      - '.github/workflows/battle-ci.yml'
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r battle-service/requirements.txt
+
+      - name: Run tests
+        env:
+          PYTHONPATH: battle-service
+        run: pytest battle-service/tests/ -v
+
+      - name: Build Docker image
+        run: docker build -f battle-service/Dockerfile -t battle-service battle-service/
