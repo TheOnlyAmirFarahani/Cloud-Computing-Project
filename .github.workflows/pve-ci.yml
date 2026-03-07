@@ -1,0 +1,33 @@
+name: pve-ci
+
+on:
+  push:
+    paths:
+      - 'services/pve/**'
+      - 'shared/**'
+      - 'tests/**'
+  pull_request:
+    paths:
+      - 'services/pve/**'
+      - 'shared/**'
+      - 'tests/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements-dev.txt
+          pip install -r services/pve/requirements.txt
+
+      - name: Run tests
+        env:
+          PYTHONPATH: .
+        run: pytest -q tests/
