@@ -1,0 +1,45 @@
+name: pvp-ci
+
+on:
+  push:
+    paths:
+      - 'services/pvp/**'
+      - 'shared/**'
+      - 'tests/**'
+      - '.github/workflows/pvp-ci.yml'
+      - 'requirements-dev.txt'
+      - 'PVP_README.md'
+  pull_request:
+    paths:
+      - 'services/pvp/**'
+      - 'shared/**'
+      - 'tests/**'
+      - '.github/workflows/pvp-ci.yml'
+      - 'requirements-dev.txt'
+      - 'PVP_README.md'
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install -r services/pvp/requirements.txt
+
+      - name: Run tests
+        env:
+          PYTHONPATH: .
+        run: pytest -q
+
+      - name: Build Docker image
+        run: docker build -f services/pvp/Dockerfile -t pvp-service .
